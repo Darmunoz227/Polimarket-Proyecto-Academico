@@ -64,4 +64,19 @@ class BodegaServiceTest {
         assertEquals(10, actualizado.getStock());
         assertEquals(0, movimientoInventarioRepository.count());
     }
+
+    @Test
+    void registrarEntradaSumaStockYCreaMovimiento() {
+        boolean resultado = bodega.registrarEntrada(idProducto, 3);
+
+        assertTrue(resultado);
+        Producto actualizado = productoRepository.findById(idProducto).orElseThrow();
+        assertEquals(13, actualizado.getStock());
+
+        List<MovimientoInventario> movimientos = movimientoInventarioRepository.findAll();
+        assertEquals(1, movimientos.size());
+        assertEquals(TipoMov.ENTRADA, movimientos.get(0).getTipo());
+        assertEquals(3, movimientos.get(0).getCantidad());
+        assertEquals(idProducto, movimientos.get(0).getIdProducto());
+    }
 }

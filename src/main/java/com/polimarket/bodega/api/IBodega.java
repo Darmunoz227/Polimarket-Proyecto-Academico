@@ -12,5 +12,7 @@ public interface IBodega {
 
     boolean registrarSalida(int idProducto, int cantidad);
 
+    boolean registrarEntrada(int idProducto, int cantidad);
+
     List<ProductoDTO> consultarProductos();
 }

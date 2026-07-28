@@ -72,6 +72,32 @@ public class BodegaService implements IBodega {
     }
 
     @Override
+    @Transactional
+    public boolean registrarEntrada(int idProducto, int cantidad) {
+        if (cantidad <= 0) {
+            return false;
+        }
+
+        Producto producto = productoRepository.findById(idProducto).orElse(null);
+        if (producto == null) {
+            return false;
+        }
+
+        producto.setStock(producto.getStock() + cantidad);
+        productoRepository.save(producto);
+
+        MovimientoInventario movimiento = new MovimientoInventario(
+                idProducto,
+                TipoMov.ENTRADA,
+                cantidad,
+                LocalDate.now()
+        );
+        movimientoInventarioRepository.save(movimiento);
+
+        return true;
+    }
+
+    @Override
     public List<ProductoDTO> consultarProductos() {
         return productoRepository.findAll().stream()
                 .map(producto -> new ProductoDTO(
